@@ -1,0 +1,122 @@
+<section id="st">
+  <div class="card">
+    <h2>支出结构体检</h2>
+    <div class="hint">把每一笔支出归成「必需 / 想要 / 偶发」三档，回答「钱花在刀刃上了吗」。点下方分档标签可以改归属，改完立刻重算并记住。</div>
+    <div class="row">
+      <select id="st-range">
+        <option value="school">开学至今</option>
+        <option value="m3">最近 3 个月</option>
+        <option value="year">今年</option>
+        <option value="all">全部</option>
+      </select>
+      <span id="st-range-txt" style="font-size:12px;color:var(--dim)"></span>
+      <button class="chip" id="st-reset">恢复默认分档</button>
+    </div>
+    <div class="st-bar" id="st-bar"></div>
+    <div class="tiers" id="st-tiers"></div>
+    <div class="sect" style="margin-top:22px">分档归属 · 点击循环切换「必需 → 想要 → 偶发」</div>
+    <div class="tchips" id="st-chips"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>结余与储蓄率</h2>
+      <div class="hint">收入减支出才是真正剩下的。注意：转入余额宝、理财通的钱在账上记为「不计收支」，是本金搬移，不算储蓄。</div>
+      <div class="res" id="st-save"></div>
+      <div id="st-save-note"></div>
+    </div>
+    <div class="card">
+      <h2>工作日 vs 周末</h2>
+      <div class="hint">按日均比较，避免天数不同造成的误判。</div>
+      <div class="bars" id="st-wd"></div>
+      <div id="st-wd-note" style="font-size:12px;color:var(--dim);margin-top:14px;line-height:1.8"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>餐饮单笔均价</h2>
+    <div class="hint" id="st-price-note">剔除饭卡充值与 300 元以上聚餐后，每次吃饭的平均金额。</div>
+    <div class="chart" id="st-price"></div>
+    <div class="legend"><span><i style="background:var(--exp)"></i>单笔均价</span>
+      <span><i style="background:rgba(255,255,255,.18)"></i>样本月份（≥3 笔）</span></div>
+  </div>
+
+  <div class="card">
+    <h2>小额高频「隐形支出」</h2>
+    <div class="hint">单笔很小的交易最不容易被记住，攒起来却比一笔大额更吓人。拖动阈值看会发生什么。</div>
+    <div class="row">
+      <span style="font-size:12.5px;color:var(--mut)">单笔低于</span>
+      <input type="number" id="sw-t" value="15" min="1" max="500" step="1">
+      <span style="font-size:12.5px;color:var(--mut)">元 算小额</span>
+      <span id="sw-note" style="font-size:12px;color:var(--dim)"></span>
+    </div>
+    <div class="res" id="sw-kpi"></div>
+    <div class="grid2" style="margin-top:4px">
+      <div>
+        <div class="sect">按金额分档</div>
+        <div class="bars" id="sw-bands"></div>
+      </div>
+      <div>
+        <div class="sect">每笔少花一点，一年能省多少</div>
+        <div class="res" id="sw-what" style="grid-template-columns:1fr 1fr 1fr;margin-top:0"></div>
+        <div id="sw-what-note" style="font-size:11.5px;color:var(--dim);line-height:1.8;margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="sect" style="margin-top:20px">小额支出最集中的商户</div>
+    <div class="tw" id="sw-top"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>周期支出识别</h2>
+      <div class="hint">自动找出「每月都出现、金额几乎不变」的商户：话费、房租、会员订阅这类真正的固定成本。出现 ≤2 个月的不算。</div>
+      <div class="res" id="cy-kpi"></div>
+      <div class="tw" id="cy-tbl"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>钱从哪来</h2>
+      <div class="hint">区间内的收入来源。家人转账与红包占绝大多数时，说明生活费是按笔给而非按月给。</div>
+      <div class="bars" id="st-inc"></div>
+    </div>
+    <div class="card">
+      <h2>数据体检</h2>
+      <div class="hint">这份账本的边界在哪里，哪些结论不能全信，都写在这里。</div>
+      <div class="hlth" id="st-hlth"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cp">
+  <div class="card">
+    <h2>区间对比</h2>
+    <div class="hint">任选两个月并排比较：累计支出曲线、分类差异、商户增减。累计曲线最能看出「这个月是从哪天开始失控的」。</div>
+    <div class="row cp-sel">
+      <select id="cp-a"></select>
+      <span>A</span>
+      <span style="color:var(--dim)">vs</span>
+      <select id="cp-b"></select>
+      <span>B</span>
+      <button class="chip" id="cp-swap">交换</button>
+      <button class="chip" id="cp-last">本月 vs 上月</button>
+      <button class="chip" id="cp-yoy">本月 vs 去年同月</button>
+    </div>
+    <div class="res" id="cp-kpi"></div>
+    <div class="chart" id="cp-curve"></div>
+    <div class="cp-line" id="cp-line"></div>
+    <div class="sect" style="margin-top:24px">分类差异 · 按差额绝对值排序</div>
+    <div class="tw" id="cp-cat"></div>
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <div class="sect">B 里新出现的交易对方</div>
+        <div class="tw" id="cp-new"></div>
+      </div>
+      <div>
+        <div class="sect">B 里消失的交易对方</div>
+        <div class="tw" id="cp-gone"></div>
+      </div>
+    </div>
+  </div>
+</section>

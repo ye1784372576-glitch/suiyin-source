@@ -1,0 +1,41 @@
+<section id="iv">
+  <div class="card">
+    <h2>资产总览</h2>
+    <div class="hint">
+      理财通、余额宝、零钱通、蚂蚁财富的<span class="hl">申赎流水已经全部在账单里</span>，这里把它们单独拎出来。
+      市值部分已按 <b style="color:var(--acc)">2026-10-28 的 App 截图</b>录入一份快照，之后以你的修改为准；数字只存在这台电脑的浏览器里。
+    </div>
+    <div class="iv-kpi" id="iv-kpi"></div>
+    <div class="iv-note" id="iv-note"></div>
+  </div>
+
+  <div class="card">
+    <h2>按平台</h2>
+    <div class="hint">「净流入」= 转入 / 买入 − 转出 / 卖出。余额宝、零钱通这类既是理财也是钱包，转入的钱多半直接花掉了，所以净流入不等于余额。</div>
+    <div class="iv-plat" id="iv-plat"></div>
+  </div>
+
+  <div class="card">
+    <h2>基金持仓</h2>
+    <div class="hint">按产品逐只列出，含没有申赎记录、只在 App 里存在的（活期+、短期+、余利宝）。标 <b>APP</b> 的行，盈亏直接取自 App 持仓页；其余按「市值 − 净投入」倒算。改任意一格即时重算。</div>
+    <div class="tw"><table id="iv-fund"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>余额宝收益</h2>
+    <div class="hint">账单里每天一条「收益发放」，这是完整的真实收益记录，不是估算。目前的收益率对应小额定投规模。</div>
+    <div class="chart iv-chart" id="iv-yield"></div>
+    <div class="iv-yk" id="iv-yield-kpi"></div>
+  </div>
+
+  <div class="card">
+    <h2>申赎流水</h2>
+    <div class="hint">已剔除每日收益（那是收益不是申赎）。点表头无排序，按时间倒序展示最近 60 笔。</div>
+    <div class="row">
+      <select id="iv-f-plat"></select>
+      <button class="chip" id="iv-f-reset">全部平台</button>
+      <span style="font-size:12px;color:var(--dim)" id="iv-flow-cnt"></span>
+    </div>
+    <div class="tw"><table id="iv-flow"></table></div>
+  </div>
+</section>

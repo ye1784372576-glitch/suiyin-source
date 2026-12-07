@@ -1,0 +1,51 @@
+<section id="hm">
+  <div class="card">
+    <h2>消费日历</h2>
+    <div class="hint">每一格代表一天，颜色越深表示当天支出越多。悬停看金额与笔数，<b style="color:var(--acc)">点击任意一天进入当月详情</b>。</div>
+    <div class="row" id="hm-years"></div>
+    <div class="hm-wrap" id="hm-grid"></div>
+    <div class="hm-legend" id="hm-legend"></div>
+    <div class="res" id="hm-stats"></div>
+  </div>
+</section>
+
+<section id="bg">
+  <div class="card">
+    <h2>预算引擎</h2>
+    <div class="hint">给「日常 9 个类目」各设一个月度上限，页面会实时告诉你<b>这个月还能花多少</b>、<b>按现在的速度月底会花到多少</b>。预算那列可以直接改数字，改完立刻生效；存在本机浏览器，不上传。</div>
+    <details class="bg-help">
+      <summary>看不懂这 6 个数字？点开看逐条解释</summary>
+      <div class="bg-help-bd">
+        <dl>
+          <dt>月预算</dt>
+          <dd>你给 9 个日常类目（餐饮、交通、生活日用、通讯、休闲娱乐、购物、服饰美容、生活服务、其他）设的上限之和。医疗、教育、人情、社保、住宿这类「一年只有几次」的类目不算在里面，它们单列在页面最下方。<br>首次打开时这些数字是自动生成的：每个类目取<b>最近 3 个月支出的中位数</b>（没走完的月份先按天数折算成整月），再向上取到 10 的整数倍、最低 ¥30。用中位数是为了不被某一次开学采购带跑。</dd>
+          <dt>已花（日常类）</dt>
+          <dd>只统计上面这 9 个类目本月已经花掉的钱，<b>不含</b>医疗、社保这些大额。所以它会小于底部的「全部支出」。</dd>
+          <dt>剩余</dt>
+          <dd>= 月预算 − 已花。负数就是已经超了，红色显示。</dd>
+          <dt>剩余日均</dt>
+          <dd>= 剩余 ÷ 本月还剩的天数。比如还剩 3 天、剩余 ¥177，就是每天还能花 ¥59。</dd>
+          <dt>月底预测</dt>
+          <dd>按「这个月前 N 天的日均」推算整月：<code>已花 ÷ 已过天数 × 当月总天数</code>。它是趋势推算，不是已经发生的事实，所以月初波动会很大，月中之后才比较准。火车票、开学置办这类单笔大额如果落在日常类目里，会把预测明显拉高——那是真实支出，不是算错。</dd>
+          <dt>全部支出</dt>
+          <dd>本月所有支出，= 日常类 + 大额类目。日常类给日常节奏看，大额类给「这个月为什么特别贵」看。</dd>
+        </dl>
+        <div class="eg"><b>一句话读法：</b>先看「剩余」是正是负，再看「月底预测」有没有超过「月预算」。都正常就什么都不用动；超了，就去下面的分类里找那个进度条最红的，下个月把它的预算调低，或者这个月先从别的类目挪一点。</div>
+      </div>
+    </details>
+    <div class="row">
+      <select id="bg-month"></select>
+      <button class="chip" id="bg-auto">按近 3 月实际重设</button>
+      <button class="chip" id="bg-def">恢复建议基线</button>
+      <button class="chip" id="bg-clear">清空</button>
+      <span style="font-size:12px;color:var(--dim)">预算数字跨月共用，切换月份只换「实际花了多少」</span>
+    </div>
+    <div class="bg-total">
+      <div class="lb"><span>日常类目总进度</span><span id="bg-tot-txt"></span></div>
+      <div class="bg-track" id="bg-track"><i style="width:0%"></i></div>
+    </div>
+    <div class="res" id="bg-kpi"></div>
+    <div class="bgrid" id="bg-rows"></div>
+    <div id="bg-big"></div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+/* ===== v4 功能：结构体检 / 区间对比 ===== */
+
+/* ---------- 三档结构 ---------- */
+.st-bar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:4px 0 12px;
+        background:#0e141c;border:1px solid var(--bd)}
+.st-bar i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1);position:relative}
+.st-bar i.need{background:linear-gradient(180deg,#0ea5a0,#5eead4)}
+.st-bar i.want{background:linear-gradient(180deg,#b45309,#fbbf24)}
+.st-bar i.save{background:linear-gradient(180deg,#1d4ed8,#60a5fa)}
+.st-bar i span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#06121a;font-weight:640;white-space:nowrap}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+.tier{background:#0e141c;border:1px solid var(--bd);border-radius:11px;padding:14px 15px 15px;position:relative}
+.tier::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:11px 0 0 11px}
+.tier.need::before{background:var(--acc)}
+.tier.want::before{background:var(--amb)}
+.tier.save::before{background:var(--blu)}
+.tier .k{font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.tier .k em{font-style:normal;font-size:10.5px;color:var(--dim)}
+.tier .v{font-size:20px;font-weight:640;margin-top:5px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.tier .p{font-size:11.5px;color:var(--dim);margin-top:2px}
+.tier .tk{position:relative;height:6px;background:rgba(255,255,255,.05);border-radius:3px;margin-top:9px}
+.tier .tk i{display:block;height:100%;border-radius:3px;transition:width .45s}
+.tier.need .tk i{background:var(--acc)} .tier.want .tk i{background:var(--amb)} .tier.save .tk i{background:var(--blu)}
+.tier .tk u{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.45);border-radius:1px}
+
+/* 分档编辑 */
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tchip{display:inline-flex;align-items:center;gap:6px;background:#0e141c;border:1px solid var(--bd);
+  border-radius:7px;padding:5px 9px;font-size:12px;color:var(--mut);cursor:pointer;transition:.15s;
+  user-select:none}
+.tchip:hover{border-color:#33465c;color:var(--tx)}
+.tchip i{width:7px;height:7px;border-radius:50%;display:block}
+.tchip.need i{background:var(--acc)} .tchip.want i{background:var(--amb)} .tchip.save i{background:var(--blu)}
+.tchip b{font-weight:500}
+
+/* ---------- 小标题 ---------- */
+.sect{font-size:12.5px;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sect::after{content:"";flex:1;height:1px;background:rgba(32,43,58,.8)}
+
+/* 结余卡片里的红绿 */
+.res .v.exp{color:var(--exp)} .res .v.inc{color:var(--inc)}
+
+/* ---------- 数据体检 ---------- */
+.hlth .it{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:7px 0;border-bottom:1px dashed rgba(32,43,58,.7);font-size:12.5px}
+.hlth .it:last-child{border-bottom:0}
+.hlth .it span{color:var(--mut)}
+.hlth .it b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hlth .it b.ok{color:var(--exp)} .hlth .it b.warn{color:var(--amb)}
+
+/* ---------- 对比页 ---------- */
+.cp-sel{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.cp-line{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--mut);margin-top:10px}
+.cp-line i{width:16px;height:3px;border-radius:2px;display:block}
+.dif{font-variant-numeric:tabular-nums}
+.dif.up{color:var(--exp)} .dif.dn{color:var(--dim)}
+.dbar{height:14px;background:rgba(255,255,255,.045);border-radius:4px;overflow:hidden;min-width:70px}
+.dbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#059669,#34d399)}
+.dbar i.dn{background:linear-gradient(90deg,#3f4a58,#6b7a8c)}
+
+@media(max-width:860px){
+  .tiers{grid-template-columns:1fr}
+  .tier .v{font-size:18px}
+  .st-bar{height:22px}
+  .st-bar i span{font-size:10px}
+  .cp-sel{gap:6px}
+}
+
+/* ===== v5：小额高频 / 周期支出 / 攒钱目标 ===== */
+#sw-t{width:72px;text-align:center}
+#go-amt{width:96px}
+#go-date{width:158px}
+.res.compact{grid-template-columns:1fr 1fr 1fr}
+
+.go-bar{height:24px;border-radius:7px;background:#0e141c;border:1px solid var(--bd);
+  overflow:hidden;margin:4px 0 14px;position:relative}
+.go-bar i{display:block;height:100%;border-radius:7px 0 0 7px;
+  background:linear-gradient(90deg,#0f766e,#5eead4);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.go-bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;color:var(--tx);font-weight:600;letter-spacing:.3px;
+  text-shadow:0 1px 3px rgba(0,0,0,.6)}
